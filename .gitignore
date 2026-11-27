@@ -14,3 +14,6 @@
 # Images envoyées par les membres (on garde seulement le dossier)
 /public/uploads/books/*
 !/public/uploads/books/.gitkeep
+
+# Fichiers générés par Claude
+/Claude outputs/

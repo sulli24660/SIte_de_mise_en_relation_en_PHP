@@ -15,6 +15,7 @@ final class View
         private readonly AuthService $authService,
         private readonly Flash $flash,
         private readonly Closure $countUnreadMessages,
+        private readonly string $currentAction,
     ) {
     }
 
@@ -28,6 +29,7 @@ final class View
         $data['isLoggedIn'] = $this->authService->isLoggedIn();
         $data['csrfToken'] = $this->csrfTokenManager->getToken();
         $data['unreadMessagesCount'] = $this->countUnreadMessagesSafely();
+        $data['currentAction'] = $this->currentAction;
 
         extract($data, EXTR_SKIP);
 

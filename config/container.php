@@ -46,6 +46,7 @@ $container->set(View::class, fn (Container $c) => new View(
     $c->get(Flash::class),
     // Le compteur n'interroge la base qu'au moment de l'affichage, et seulement pour un membre connecté.
     fn (int $userId): int => $c->get(MessageManager::class)->countUnreadFor($userId),
+    $c->get(Request::class)->query('action', 'home'),
 ));
 $container->set(Router::class, fn (Container $c) => new Router($c));
 $container->set(AuthMiddleware::class, fn (Container $c) => new AuthMiddleware($c->get(AuthService::class)));

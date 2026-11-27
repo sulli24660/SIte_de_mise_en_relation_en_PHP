@@ -1,15 +1,17 @@
 <article class="book-card">
-    <a href="index.php?action=book&id=<?= $book->getId() ?>">
+    <div class="book-card-cover">
         <?php if ($book->getImage() !== null): ?>
-            <img src="uploads/books/<?= htmlspecialchars($book->getImage()) ?>" alt="" width="200">
+            <img src="uploads/books/<?= htmlspecialchars($book->getImage()) ?>" alt="" loading="lazy">
         <?php endif; ?>
         <?php if (!$book->isAvailable()): ?>
             <span class="badge-unavailable">non dispo.</span>
         <?php endif; ?>
-        <h3><?= htmlspecialchars($book->getTitle()) ?></h3>
-    </a>
-    <p><?= htmlspecialchars($book->getAuthor()) ?></p>
-    <?php if ($book->getOwnerPseudo() !== null): ?>
-        <p class="book-card-owner">Vendu par : <?= htmlspecialchars($book->getOwnerPseudo()) ?></p>
-    <?php endif; ?>
+    </div>
+    <div class="book-card-body">
+        <h3><a href="index.php?action=book&id=<?= $book->getId() ?>"><?= htmlspecialchars($book->getTitle()) ?></a></h3>
+        <p class="book-card-author"><?= htmlspecialchars($book->getAuthor()) ?></p>
+        <?php if ($book->getOwnerPseudo() !== null): ?>
+            <p class="book-card-owner">Vendu par : <?= htmlspecialchars($book->getOwnerPseudo()) ?></p>
+        <?php endif; ?>
+    </div>
 </article>
