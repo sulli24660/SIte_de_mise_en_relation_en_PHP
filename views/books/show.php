@@ -20,7 +20,7 @@
         <?php if ($owner !== null): ?>
             <h2 class="label">Propriétaire</h2>
             <a class="member-chip" href="index.php?action=profile&id=<?= $owner->getId() ?>">
-                <span class="avatar avatar-small" aria-hidden="true"><?= htmlspecialchars(mb_strtoupper(mb_substr($owner->getPseudo(), 0, 1))) ?></span>
+                <?php $avatarPseudo = $owner->getPseudo(); $avatarSize = 'avatar-small'; require __DIR__ . '/../partials/_avatar.php'; ?>
                 <?= htmlspecialchars($owner->getPseudo()) ?>
             </a>
 

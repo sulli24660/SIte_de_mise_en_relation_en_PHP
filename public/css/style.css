@@ -774,7 +774,395 @@ img {
 }
 
 /* ==========================================================================
-   12. Responsive
+   12. Pages de compte : cartes, tableaux, formulaire de livre
+   ========================================================================== */
+
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 50px 0 80px;
+}
+
+.card {
+    padding: 40px;
+    border-radius: 20px;
+    background: var(--color-white);
+}
+
+.card-title {
+    font: 400 16px var(--font-text);
+}
+
+.form-soft .form-field input,
+.form-soft .form-field textarea,
+.form-soft .form-field select {
+    border-color: transparent;
+    background: #f0f3f6;
+}
+
+.form-label {
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.button-small {
+    padding: 14px 30px;
+}
+
+.form .button-small {
+    align-self: flex-start;
+}
+
+.link-danger {
+    color: var(--color-error);
+}
+
+.link-danger:hover {
+    text-decoration: underline;
+}
+
+.back-link {
+    margin-bottom: -16px;
+    color: var(--color-muted);
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: var(--color-green);
+}
+
+.account-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.account-settings {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.member-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.member-card .avatar {
+    margin-bottom: 20px;
+}
+
+.member-card-name {
+    font-size: 24px;
+}
+
+.member-card-since {
+    color: var(--color-muted);
+}
+
+.member-card .label {
+    margin-top: 16px;
+}
+
+.member-card-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 400;
+}
+
+.library {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.library-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.book-table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--color-white);
+    font-size: 12px;
+}
+
+.book-table th {
+    padding: 20px 16px;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.book-table td {
+    padding: 20px 16px;
+    vertical-align: middle;
+}
+
+.book-table tbody tr:nth-child(odd) {
+    background: #f0f3f6;
+}
+
+.book-table-photo {
+    width: 110px;
+}
+
+.book-table-photo img {
+    width: 78px;
+    height: 78px;
+    object-fit: cover;
+}
+
+.book-table-description {
+    max-width: 200px;
+    font-style: italic;
+}
+
+.book-table-actions {
+    white-space: nowrap;
+}
+
+.book-table-actions form {
+    display: inline;
+    margin-left: 16px;
+}
+
+.book-table a:hover {
+    color: var(--color-green);
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+    align-items: start;
+    gap: 30px;
+}
+
+.profile-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.book-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+}
+
+.book-form-preview {
+    aspect-ratio: 1;
+    margin: 6px 0;
+    overflow: hidden;
+    background: #f0f3f6;
+}
+
+.book-form-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.book-form-photo-label {
+    align-self: flex-end;
+    color: var(--color-text) !important;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.book-form-photo input[type="file"] {
+    padding: 8px;
+    font-size: 12px;
+}
+
+.book-form-fields .button {
+    margin-top: 10px;
+}
+
+/* ==========================================================================
+   13. Messagerie
+   ========================================================================== */
+
+.messaging {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 310px minmax(0, 1fr);
+    min-height: 680px;
+}
+
+.conversations {
+    padding-top: 40px;
+    background: var(--color-bg-light);
+}
+
+.conversations h1 {
+    margin: 0 0 24px 32px;
+    font-size: 26px;
+}
+
+.conversations-empty {
+    padding: 0 32px;
+}
+
+.conversation-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.conversation {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 32px;
+    text-decoration: none;
+}
+
+.conversation:hover,
+.conversation[aria-current="page"] {
+    background: var(--color-white);
+}
+
+.conversation-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.conversation-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.conversation-top strong {
+    font-weight: 400;
+}
+
+.conversation-top time,
+.conversation-preview {
+    color: var(--color-muted);
+    font-size: 10px;
+}
+
+.conversation-preview {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.avatar-medium {
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
+}
+
+.thread {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 36px 44px 44px;
+    background: var(--color-bg);
+}
+
+.thread .avatar {
+    background: var(--color-white);
+}
+
+.thread-head a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font: 600 14px var(--font-text);
+    text-decoration: none;
+}
+
+.thread-messages {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 24px;
+}
+
+.message {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 70%;
+}
+
+.message time {
+    color: var(--color-muted);
+    font-size: 10px;
+}
+
+.message p {
+    padding: 12px 16px;
+    border-radius: 6px;
+    background: var(--color-white);
+    font-size: 12px;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+.message.is-mine {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+
+.message.is-mine p {
+    background: #dfeaf3;
+}
+
+.message-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.message-form textarea {
+    flex: 1;
+    min-height: 50px;
+    padding: 14px 20px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: var(--color-white);
+    color: var(--color-text);
+    font: inherit;
+    resize: vertical;
+}
+
+.message-form textarea:focus {
+    border-color: var(--color-green);
+    outline: none;
+}
+
+.message-form .button {
+    padding-block: 14px;
+}
+
+.message-form .form-error {
+    flex-basis: 100%;
+}
+
+/* ==========================================================================
+   14. Responsive
    ========================================================================== */
 
 :focus-visible {
@@ -802,6 +1190,80 @@ img {
     .book-grid,
     .steps {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .profile-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .messaging {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .conversations {
+        padding-bottom: 16px;
+    }
+
+    .thread {
+        padding: 24px var(--gutter);
+    }
+
+    /* Le tableau devient une liste de cartes : chaque ligne est un bloc. */
+    .book-table,
+    .book-table tbody,
+    .book-table tr,
+    .book-table td {
+        display: block;
+    }
+
+    .book-table {
+        background: none;
+    }
+
+    .book-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+    }
+
+    .book-table tr {
+        display: grid;
+        grid-template-columns: 90px minmax(0, 1fr);
+        gap: 4px 16px;
+        margin-bottom: 16px;
+        padding: 20px;
+        border-radius: 20px;
+        background: var(--color-white);
+    }
+
+    .book-table tbody tr:nth-child(odd) {
+        background: var(--color-white);
+    }
+
+    .book-table td {
+        grid-column: 2;
+        padding: 0;
+    }
+
+    .book-table-photo {
+        grid-row: span 3;
+        grid-column: 1 !important;
+        width: auto;
+    }
+
+    .book-table-description {
+        order: 1;
+        grid-column: 1 / -1 !important;
+        max-width: none;
+        margin-top: 12px;
+    }
+
+    .book-table-actions {
+        order: 2;
+        grid-column: 1 / -1 !important;
+        margin-top: 12px;
     }
 }
 
@@ -846,6 +1308,15 @@ img {
         min-height: 0;
     }
 
+    .account-grid,
+    .book-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .card {
+        padding: 24px;
+    }
+
     .auth,
     .book-detail {
         grid-template-columns: minmax(0, 1fr);
@@ -863,6 +1334,14 @@ img {
     .heart {
         width: 80px;
         margin-right: 0;
+    }
+
+    .message-form textarea {
+        flex-basis: 100%;
+    }
+
+    .message-form .button {
+        width: 100%;
     }
 
     .footer-nav {
