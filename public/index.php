@@ -5,6 +5,11 @@ declare(strict_types=1);
 require dirname(__DIR__) . '/config/config.php';
 require dirname(__DIR__) . '/config/autoload.php';
 
+// Les erreurs PHP vont dans le journal du serveur, jamais à l'écran du visiteur.
+error_reporting(E_ALL);
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
+
 use App\Exception\NotFoundException;
 use App\Exception\ValidationException;
 use App\Request\Request;

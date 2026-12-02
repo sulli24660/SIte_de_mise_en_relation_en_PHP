@@ -8,6 +8,7 @@ use App\Controller\AccountController;
 use App\Controller\BookController;
 use App\Controller\HomeController;
 use App\Controller\MessageController;
+use App\Controller\PageController;
 use App\Controller\ProfileController;
 use App\Controller\UserController;
 use App\Core\Container;
@@ -92,6 +93,14 @@ final class Router
                 $request->isPost()
                     ? $this->container->get(AccountController::class)->update($this->container->get(UpdateAccountRequest::class))
                     : $this->container->get(AccountController::class)->show();
+                break;
+
+            case 'privacy':
+                $this->container->get(PageController::class)->privacy();
+                break;
+
+            case 'legal':
+                $this->container->get(PageController::class)->legal();
                 break;
 
             default:
