@@ -216,26 +216,6 @@ img {
 
 .logo {
     display: flex;
-    align-items: center;
-    gap: 14px;
-    color: var(--color-green);
-    text-decoration: none;
-}
-
-.logo-mark {
-    display: grid;
-    place-items: center;
-    width: 50px;
-    height: 50px;
-    border-radius: 6px;
-    background: var(--color-green);
-    color: var(--color-white);
-    font: 22px var(--font-title);
-    letter-spacing: -2px;
-}
-
-.logo-text {
-    font: 20px var(--font-title);
 }
 
 .nav-main,
@@ -298,9 +278,7 @@ img {
 }
 
 .footer-logo {
-    color: var(--color-green);
-    font: 18px var(--font-title);
-    letter-spacing: -2px;
+    display: flex;
 }
 
 /* ==========================================================================
@@ -499,12 +477,9 @@ img {
 }
 
 .heart {
-    width: 120px;
+    width: 122px;
+    height: auto;
     margin-right: -80px;
-    fill: none;
-    stroke: var(--color-green);
-    stroke-width: 1.5;
-    stroke-linecap: round;
 }
 
 /* ==========================================================================
@@ -553,11 +528,6 @@ img {
     background: none;
     color: var(--color-muted);
     cursor: pointer;
-}
-
-.search-button .icon {
-    width: 16px;
-    height: 16px;
 }
 
 .search-summary {

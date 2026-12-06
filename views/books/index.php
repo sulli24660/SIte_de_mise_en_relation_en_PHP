@@ -7,7 +7,7 @@
             <label for="q" class="visually-hidden">Rechercher un livre</label>
             <input type="search" id="q" name="q" value="<?= htmlspecialchars($search) ?>" placeholder="Rechercher un livre" maxlength="255">
             <button type="submit" class="search-button">
-                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="m11 11 4 4"/></svg>
+                <img src="img/icon-search.png" alt="" width="17" height="17">
                 <span class="visually-hidden">Rechercher</span>
             </button>
         </form>

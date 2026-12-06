@@ -3,6 +3,6 @@
         <a href="index.php?action=privacy">Politique de confidentialité</a>
         <a href="index.php?action=legal">Mentions légales</a>
         <p>Tom Troc©</p>
-        <a class="footer-logo" href="index.php?action=home" aria-label="Retour à l'accueil">TT</a>
+        <a class="footer-logo" href="index.php?action=home"><img src="img/logo-footer.png" alt="Tom Troc, retour à l'accueil" width="22" height="18"></a>
     </nav>
 </footer>

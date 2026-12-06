@@ -54,7 +54,7 @@
         <p>Nous sommes passionnés par la création d'une plateforme conviviale qui permet aux lecteurs de se connecter, de partager leurs découvertes littéraires et d'échanger des livres qui attendent patiemment sur les étagères.</p>
         <div class="values-signature">
             <p class="signature">L'équipe Tom Troc</p>
-            <svg class="heart" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 98C40 80 18 64 18 42c0-13 10-22 22-22 9 0 16 5 20 13 4-8 11-13 20-13 12 0 22 9 22 22 0 22-22 38-42 56Zm0 0c-12 6-32 14-58 12m58-12c12 6 32 14 58 12"/></svg>
+            <img class="heart" src="img/heart.svg" alt="" width="122" height="104">
         </div>
     </div>
 </section>
