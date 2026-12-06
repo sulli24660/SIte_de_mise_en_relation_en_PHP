@@ -70,7 +70,13 @@ cd SIte_de_mise_en_relation_en_PHP
 Créer une base vide nommée `tomtroc` (encodage `utf8mb4`), puis importer depuis l'onglet **Importer** de phpMyAdmin :
 
 1. `sql/tomtroc.sql` : la structure des tables ;
-2. `sql/demo-data.sql` *(facultatif)* : des données de démonstration (6 membres, 12 livres, 5 messages).
+2. `sql/demo-data.sql` *(facultatif)* : des données de démonstration (6 membres, 16 livres, 5 messages).
+
+Pour afficher les couvertures des livres de démonstration, copier les images dans le dossier d'upload :
+
+```bash
+cp sql/demo-covers/*.jpg public/uploads/books/
+```
 
 Les comptes de démonstration utilisent tous le mot de passe de test **`TomTroc2026!`**. Exemple : `camille@tomtroc.test`.
 
@@ -119,7 +125,8 @@ Le projet suit le modèle **MVC** (Modèle – Vue – Contrôleur). Toutes les 
 │   └── index.php               Point d'entrée unique
 ├── sql/
 │   ├── tomtroc.sql             Structure de la base
-│   └── demo-data.sql           Données de démonstration
+│   ├── demo-data.sql           Données de démonstration
+│   └── demo-covers/            Couvertures des livres de démonstration
 ├── src/
 │   ├── Controller/             Contrôleurs : coordonnent la requête et la réponse
 │   ├── Core/                   Container d'injection de dépendances
