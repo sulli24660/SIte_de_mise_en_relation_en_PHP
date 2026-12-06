@@ -334,11 +334,15 @@ img {
 }
 
 /* Toute la carte est cliquable, le lien reste sur le titre pour les lecteurs d'écran. */
-.book-card h3 a {
+.book-card-title {
+    font: 400 16px var(--font-text);
+}
+
+.book-card-title a {
     text-decoration: none;
 }
 
-.book-card h3 a::after {
+.book-card-title a::after {
     content: "";
     position: absolute;
     inset: 0;

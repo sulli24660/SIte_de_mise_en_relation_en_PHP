@@ -1,3 +1,4 @@
+<?php $cardHeadingTag = ($cardHeadingLevel ?? 3) === 2 ? 'h2' : 'h3'; ?>
 <article class="book-card">
     <div class="book-card-cover">
         <?php if ($book->getImage() !== null): ?>
@@ -8,7 +9,7 @@
         <?php endif; ?>
     </div>
     <div class="book-card-body">
-        <h3><a href="index.php?action=book&id=<?= $book->getId() ?>"><?= htmlspecialchars($book->getTitle()) ?></a></h3>
+        <<?= $cardHeadingTag ?> class="book-card-title"><a href="index.php?action=book&id=<?= $book->getId() ?>"><?= htmlspecialchars($book->getTitle()) ?></a></<?= $cardHeadingTag ?>>
         <p class="book-card-author"><?= htmlspecialchars($book->getAuthor()) ?></p>
         <?php if ($book->getOwnerPseudo() !== null): ?>
             <p class="book-card-owner">Vendu par : <?= htmlspecialchars($book->getOwnerPseudo()) ?></p>

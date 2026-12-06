@@ -25,7 +25,7 @@
     <?php else: ?>
         <div class="book-grid">
             <?php foreach ($books as $book): ?>
-                <?php require __DIR__ . '/_card.php'; ?>
+                <?php $cardHeadingLevel = 2; require __DIR__ . '/_card.php'; ?>
             <?php endforeach; ?>
         </div>
     <?php endif; ?>
