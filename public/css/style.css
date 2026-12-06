@@ -1,5 +1,5 @@
 /* ==========================================================================
-   1. Variables
+   1. VARIABLES : les couleurs et les polices, écrites une seule fois
    ========================================================================== */
 
 :root {
@@ -10,40 +10,44 @@
     --color-bg: #f5f3ef;
     --color-bg-light: #faf9f7;
     --color-white: #ffffff;
+    --color-grey: #f0f3f6;
+    --color-blue: #dfeaf3;
     --color-border: #e5e5e5;
     --color-unavailable: #f08b7c;
     --color-error: #c0392b;
 
     --font-title: "Playfair Display", Georgia, serif;
     --font-text: "Inter", Arial, sans-serif;
-
-    --radius: 10px;
-    --container: 1140px;
-    --container-narrow: 915px;
-    --gutter: 16px;
 }
 
+
 /* ==========================================================================
-   2. Base
+   2. BASE : les réglages communs à tout le site
    ========================================================================== */
 
-*,
-*::before,
-*::after {
+/* La largeur d'une boîte inclut son padding et sa bordure. */
+* {
     box-sizing: border-box;
 }
 
+/* Le body est une colonne : le pied de page reste toujours en bas. */
 body {
-    margin: 0;
-    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background: var(--color-bg-light);
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--color-bg-light);
     color: var(--color-text);
     font-family: var(--font-text);
     font-size: 14px;
     font-weight: 300;
     line-height: 1.5;
+}
+
+.site-main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
 
 h1,
@@ -81,22 +85,32 @@ img {
     max-width: 100%;
 }
 
-.site-main {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
+/* Contour vert quand on navigue au clavier (touche Tab). */
+:focus-visible {
+    outline: 2px solid var(--color-green);
+    outline-offset: 2px;
 }
 
-.container,
+/* Les conteneurs centrent le contenu : 1140 px (ou 915 px) + 16 px de marge de chaque côté. */
+.container {
+    width: 100%;
+    max-width: 1172px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
 .container-narrow {
-    width: min(100% - 2 * var(--gutter), var(--container));
-    margin-inline: auto;
+    width: 100%;
+    max-width: 947px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 16px;
+    padding-right: 16px;
 }
 
-.container-narrow {
-    width: min(100% - 2 * var(--gutter), var(--container-narrow));
-}
-
+/* Texte invisible à l'écran, mais lu par les lecteurs d'écran (accessibilité). */
 .visually-hidden {
     position: absolute;
     width: 1px;
@@ -106,6 +120,7 @@ img {
     white-space: nowrap;
 }
 
+/* Petite icône dessinée en SVG (bibliothèque du profil). */
 .icon {
     width: 14px;
     height: 14px;
@@ -114,84 +129,183 @@ img {
     stroke-width: 1.3;
 }
 
+
 /* ==========================================================================
-   3. Composants réutilisables
+   3. COMPOSANTS : les briques réutilisées sur plusieurs pages
    ========================================================================== */
+
+/* --- Boutons --- */
 
 .button {
     display: inline-block;
     padding: 20px 50px;
     border: 1px solid var(--color-green);
-    border-radius: var(--radius);
-    background: var(--color-green);
+    border-radius: 10px;
+    background-color: var(--color-green);
     color: var(--color-white);
-    font: 600 14px var(--font-text);
+    font-family: var(--font-text);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: normal;
     text-align: center;
     text-decoration: none;
     cursor: pointer;
-    transition: background-color 0.2s, color 0.2s;
 }
 
-.button:hover,
-.button:focus-visible {
-    background: var(--color-green-dark);
+.button:hover {
+    background-color: var(--color-green-dark);
     border-color: var(--color-green-dark);
 }
 
+/* Bouton vide avec un contour vert. */
 .button-outline {
-    background: transparent;
+    background-color: transparent;
     color: var(--color-green);
 }
 
-.button-outline:hover,
-.button-outline:focus-visible {
-    background: var(--color-green);
+.button-outline:hover {
+    background-color: var(--color-green);
     color: var(--color-white);
 }
 
+.button-small {
+    padding: 14px 30px;
+}
+
+/* Bouton qui prend toute la largeur. */
+.button-block {
+    display: block;
+    width: 100%;
+}
+
+/* Un bouton de formulaire qui ressemble à un simple lien (Déconnexion, Supprimer). */
 .link-button {
     padding: 0;
-    border: 0;
-    background: none;
+    border: none;
+    background-color: transparent;
     color: inherit;
-    font: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    font-weight: inherit;
+    line-height: inherit;
     cursor: pointer;
 }
 
+.link-danger {
+    color: var(--color-error);
+}
+
+.link-danger:hover {
+    text-decoration: underline;
+}
+
+/* --- Badges --- */
+
+/* Le rond noir avec le nombre de messages non lus. */
 .badge-count {
-    display: inline-grid;
-    place-items: center;
+    display: inline-block;
     min-width: 14px;
     height: 14px;
     padding: 0 3px;
     border-radius: 7px;
-    background: var(--color-text);
+    background-color: var(--color-text);
     color: var(--color-white);
     font-size: 9px;
     font-weight: 600;
+    line-height: 14px;
+    text-align: center;
 }
 
+.badge-available,
 .badge-unavailable {
     padding: 3px 10px;
-    border-radius: 999px;
-    background: var(--color-unavailable);
+    border-radius: 20px;
     color: var(--color-white);
     font-size: 10px;
 }
 
+.badge-available {
+    background-color: var(--color-green);
+}
+
+.badge-unavailable {
+    background-color: var(--color-unavailable);
+}
+
+/* --- Avatar : le rond avec l'initiale du pseudo --- */
+
+.avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 135px;
+    height: 135px;
+    border-radius: 50%;
+    background-color: var(--color-bg);
+    color: var(--color-green);
+    font-family: var(--font-title);
+    font-size: 48px;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.avatar-medium {
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
+}
+
+.avatar-small {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+}
+
+/* --- Cartes blanches arrondies --- */
+
+.card {
+    padding: 40px;
+    border-radius: 20px;
+    background-color: var(--color-white);
+}
+
+.card-title {
+    font-family: var(--font-text);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: normal;
+}
+
+/* Petit titre en majuscules (DESCRIPTION, PROPRIÉTAIRE, BIBLIOTHÈQUE). */
+.label {
+    margin-top: 20px;
+    font-family: var(--font-text);
+    font-size: 8px;
+    font-weight: 600;
+    line-height: normal;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* --- Messages divers --- */
+
 .flash-success {
-    width: min(100% - 2 * var(--gutter), var(--container-narrow));
-    margin: 24px auto 0;
+    max-width: 915px;
+    margin: 24px auto 0 auto;
     padding: 12px 16px;
     border-left: 4px solid var(--color-green);
     border-radius: 6px;
-    background: var(--color-white);
+    background-color: var(--color-white);
 }
 
 .empty-state {
     color: var(--color-muted);
 }
 
+/* Une section dont tout le contenu est centré. */
 .section-center {
     display: flex;
     flex-direction: column;
@@ -199,14 +313,16 @@ img {
     text-align: center;
 }
 
+
 /* ==========================================================================
-   4. En-tête
+   4. EN-TÊTE
    ========================================================================== */
 
 .site-header {
-    background: var(--color-bg);
+    background-color: var(--color-bg);
 }
 
+/* Le logo, les liens de gauche et ceux de droite, sur une seule ligne. */
 .site-nav {
     display: flex;
     align-items: center;
@@ -225,42 +341,49 @@ img {
     gap: 40px;
 }
 
+/* Les liens de gauche prennent toute la place libre : ceux de droite sont poussés au bout. */
 .nav-main {
     flex: 1;
 }
 
+/* Le petit trait vertical avant « Messagerie ». */
 .nav-user {
     padding-left: 40px;
     border-left: 1px solid var(--color-border);
 }
 
-.site-nav a:not(.logo),
-.site-nav .link-button {
-    display: inline-flex;
+.nav-main a,
+.nav-user a,
+.nav-user .link-button {
+    display: flex;
     align-items: center;
     gap: 5px;
-    text-decoration: none;
     font-weight: 400;
+    text-decoration: none;
 }
 
-.site-nav a:not(.logo):hover,
-.site-nav .link-button:hover {
+.nav-main a:hover,
+.nav-user a:hover,
+.nav-user .link-button:hover {
     color: var(--color-green);
 }
 
+/* Le lien de la page en cours est en gras. */
 .site-nav a[aria-current="page"] {
     font-weight: 600;
 }
 
+
 /* ==========================================================================
-   5. Pied de page
+   5. PIED DE PAGE
    ========================================================================== */
 
 .site-footer {
-    background: var(--color-white);
+    background-color: var(--color-white);
     font-size: 12px;
 }
 
+/* Les liens sont rangés à droite. */
 .footer-nav {
     display: flex;
     justify-content: flex-end;
@@ -281,37 +404,37 @@ img {
     display: flex;
 }
 
+
 /* ==========================================================================
-   6. Cartes de livres
+   6. CARTES DE LIVRES (accueil et catalogue)
    ========================================================================== */
 
+/* 4 colonnes de même largeur. */
 .book-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 50px 38px;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    row-gap: 50px;
+    column-gap: 38px;
     width: 100%;
     text-align: left;
 }
 
 .book-card {
-    position: relative;
     overflow: hidden;
-    border-radius: var(--radius);
-    background: var(--color-white);
+    border-radius: 10px;
+    background-color: var(--color-white);
     box-shadow: 0 2px 20px rgba(0, 0, 0, 0.04);
-    transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.book-card:hover,
-.book-card:focus-within {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+.book-card:hover {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
 }
 
+/* Une image carrée, et le badge « non dispo. » posé dessus. */
 .book-card-cover {
     position: relative;
-    aspect-ratio: 1;
-    background: var(--color-bg);
+    aspect-ratio: 1 / 1;
+    background-color: var(--color-bg);
 }
 
 .book-card-cover img {
@@ -330,22 +453,22 @@ img {
     display: flex;
     flex-direction: column;
     gap: 4px;
-    padding: 16px 14px 18px;
+    padding: 16px 14px 18px 14px;
 }
 
-/* Toute la carte est cliquable, le lien reste sur le titre pour les lecteurs d'écran. */
 .book-card-title {
-    font: 400 16px var(--font-text);
+    font-family: var(--font-text);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: normal;
 }
 
 .book-card-title a {
     text-decoration: none;
 }
 
-.book-card-title a::after {
-    content: "";
-    position: absolute;
-    inset: 0;
+.book-card-title a:hover {
+    color: var(--color-green);
 }
 
 .book-card-author {
@@ -359,13 +482,16 @@ img {
     font-style: italic;
 }
 
+
 /* ==========================================================================
-   7. Page d'accueil
+   7. PAGE D'ACCUEIL
    ========================================================================== */
 
+/* --- Le haut de page : texte à gauche, photo à droite --- */
+
 .hero {
-    background: var(--color-bg);
-    padding: 80px 0 60px;
+    padding: 80px 0 60px 0;
+    background-color: var(--color-bg);
 }
 
 .hero-inner {
@@ -388,16 +514,13 @@ img {
 }
 
 .hero-figure {
-    margin: 0;
     max-width: 404px;
+    margin: 0;
 }
 
 .hero-figure img {
     width: 100%;
     height: auto;
-    aspect-ratio: 404 / 539;
-    object-fit: cover;
-    background: var(--color-border);
 }
 
 .hero-figure figcaption {
@@ -408,17 +531,21 @@ img {
     text-align: right;
 }
 
+/* --- Les derniers livres --- */
+
 .latest-books {
-    padding: 70px 0 80px;
+    padding: 70px 0 80px 0;
 }
 
 .latest-books .book-grid {
     margin: 50px 0;
 }
 
+/* --- Comment ça marche --- */
+
 .how-it-works {
-    padding: 70px 0 80px;
-    background: var(--color-bg);
+    padding: 70px 0 80px 0;
+    background-color: var(--color-bg);
 }
 
 .section-intro {
@@ -426,9 +553,10 @@ img {
     margin-top: 20px;
 }
 
+/* Les 4 étapes, en 4 colonnes. */
 .steps {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr 1fr 1fr;
     gap: 22px;
     width: 100%;
     margin: 50px 0;
@@ -437,31 +565,43 @@ img {
 }
 
 .steps li {
-    display: grid;
-    place-items: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     min-height: 140px;
     padding: 20px 30px;
     border-radius: 20px;
-    background: var(--color-white);
+    background-color: var(--color-white);
     font-weight: 400;
 }
 
+/* --- La bande de photo --- */
+
 .banner {
     height: 230px;
-    background: var(--color-text) url("../img/banner.jpg") center / cover no-repeat;
+    background-color: var(--color-text);
+    background-image: url("../img/banner.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
 }
 
+/* --- Nos valeurs --- */
+
 .values {
-    padding: 70px 0 100px;
-    background: var(--color-bg);
+    padding: 70px 0 100px 0;
+    background-color: var(--color-bg);
 }
 
 .values-inner {
     display: flex;
     flex-direction: column;
     gap: 18px;
-    width: min(100% - 2 * var(--gutter), 400px);
-    margin-inline: auto;
+    max-width: 432px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 16px;
+    padding-right: 16px;
 }
 
 .values h2 {
@@ -480,20 +620,24 @@ img {
     font-style: italic;
 }
 
+/* Le cœur dépasse un peu à droite du texte, comme sur la maquette. */
 .heart {
     width: 122px;
     height: auto;
     margin-right: -80px;
 }
 
+
 /* ==========================================================================
-   8. Catalogue
+   8. CATALOGUE (Nos livres à l'échange)
    ========================================================================== */
 
 .catalog {
-    padding: 70px 0 100px;
+    padding-top: 70px;
+    padding-bottom: 100px;
 }
 
+/* Le titre à gauche, la recherche à droite. */
 .catalog-head {
     display: flex;
     flex-wrap: wrap;
@@ -503,9 +647,11 @@ img {
     margin-bottom: 60px;
 }
 
+/* La loupe est posée par-dessus le champ, à gauche. */
 .search-form {
     position: relative;
-    width: min(100%, 320px);
+    width: 320px;
+    max-width: 100%;
 }
 
 .search-form input {
@@ -514,35 +660,40 @@ img {
     padding: 0 16px 0 44px;
     border: 1px solid var(--color-border);
     border-radius: 6px;
-    background: var(--color-white);
+    background-color: var(--color-white);
     color: var(--color-text);
-    font: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
 }
 
 .search-button {
     position: absolute;
     top: 0;
     left: 0;
-    display: grid;
-    place-items: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 44px;
     height: 50px;
     padding: 0;
-    border: 0;
-    background: none;
-    color: var(--color-muted);
+    border: none;
+    background-color: transparent;
     cursor: pointer;
 }
 
 .search-summary {
-    margin: -30px 0 30px;
+    margin: -30px 0 30px 0;
     color: var(--color-muted);
 }
 
+
 /* ==========================================================================
-   9. Formulaires
+   9. FORMULAIRES
    ========================================================================== */
 
+/* Les champs sont empilés en colonne. */
 .form {
     display: flex;
     flex-direction: column;
@@ -555,7 +706,8 @@ img {
     gap: 6px;
 }
 
-.form-field label {
+.form-field label,
+.form-label {
     color: var(--color-muted);
     font-size: 12px;
 }
@@ -567,9 +719,12 @@ img {
     padding: 12px 14px;
     border: 1px solid var(--color-border);
     border-radius: 6px;
-    background: var(--color-white);
+    background-color: var(--color-white);
     color: var(--color-text);
-    font: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
 }
 
 .form-field textarea {
@@ -583,6 +738,18 @@ img {
     outline: none;
 }
 
+/* Variante avec des champs gris, sans bordure (Mon compte, formulaire de livre). */
+.form-soft .form-field input,
+.form-soft .form-field textarea,
+.form-soft .form-field select {
+    border-color: transparent;
+    background-color: var(--color-grey);
+}
+
+.form .button-small {
+    align-self: flex-start;
+}
+
 .form-help {
     color: var(--color-muted);
     font-size: 11px;
@@ -594,15 +761,12 @@ img {
     font-weight: 400;
 }
 
-.button-block {
-    display: block;
-    width: 100%;
-}
 
 /* ==========================================================================
-   10. Connexion et inscription
+   10. CONNEXION ET INSCRIPTION
    ========================================================================== */
 
+/* Deux colonnes : le formulaire à gauche, la photo à droite. La page remplit toute la hauteur libre. */
 .auth {
     flex: 1;
     display: grid;
@@ -615,8 +779,10 @@ img {
     flex-direction: column;
     justify-content: center;
     gap: 24px;
-    width: min(100% - 2 * var(--gutter), 380px);
+    width: 100%;
+    max-width: 412px;
     margin: 60px auto;
+    padding: 0 16px;
 }
 
 .auth-panel h1 {
@@ -628,15 +794,21 @@ img {
 }
 
 .auth-picture {
-    background: var(--color-text) url("../img/auth.jpg") center / cover no-repeat;
+    background-color: var(--color-text);
+    background-image: url("../img/auth.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
 }
 
+
 /* ==========================================================================
-   11. Détail d'un livre
+   11. DÉTAIL D'UN LIVRE
    ========================================================================== */
 
 .breadcrumb {
-    padding: 12px 0;
+    padding-top: 12px;
+    padding-bottom: 12px;
     color: var(--color-muted);
     font-size: 9px;
 }
@@ -649,6 +821,7 @@ img {
     color: var(--color-green);
 }
 
+/* Deux colonnes : la photo à gauche, les informations à droite. */
 .book-detail {
     flex: 1;
     display: grid;
@@ -657,7 +830,7 @@ img {
 }
 
 .book-detail-cover {
-    background: var(--color-bg);
+    background-color: var(--color-bg);
 }
 
 .book-detail-cover img {
@@ -671,8 +844,10 @@ img {
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
-    width: min(100% - 2 * var(--gutter), 480px);
+    width: 100%;
+    max-width: 512px;
     margin: 60px auto;
+    padding: 0 16px;
 }
 
 .book-detail-author {
@@ -680,33 +855,23 @@ img {
     font-size: 16px;
 }
 
-.label {
-    margin-top: 20px;
-    font: 600 8px var(--font-text);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-}
-
 .book-detail-description {
     font-weight: 400;
     line-height: 1.6;
 }
 
-.badge-available {
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: var(--color-green);
-    color: var(--color-white);
-    font-size: 10px;
+.book-detail-info .button-block {
+    margin-top: 40px;
 }
 
+/* La bulle blanche du propriétaire : avatar + pseudo. */
 .member-chip {
     display: inline-flex;
     align-items: center;
     gap: 12px;
     padding: 8px 24px 8px 8px;
-    border-radius: 999px;
-    background: var(--color-white);
+    border-radius: 40px;
+    background-color: var(--color-white);
     box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
     font-weight: 400;
     text-decoration: none;
@@ -716,98 +881,18 @@ img {
     color: var(--color-green);
 }
 
-.book-detail-info .button-block {
-    margin-top: 40px;
-}
-
-.avatar {
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    width: 135px;
-    height: 135px;
-    border-radius: 50%;
-    background: var(--color-bg);
-    color: var(--color-green);
-    font: 48px var(--font-title);
-    overflow: hidden;
-}
-
-.avatar-small {
-    width: 38px;
-    height: 38px;
-    font-size: 16px;
-}
-
-.legal-page {
-    max-width: 700px;
-}
-
-.legal-page section {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.legal-page .card-title {
-    font-weight: 600;
-}
-
-.error-page {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
-    padding: 100px 0;
-}
 
 /* ==========================================================================
-   12. Pages de compte : cartes, tableaux, formulaire de livre
+   12. MON COMPTE, PROFIL PUBLIC, FORMULAIRE DE LIVRE
    ========================================================================== */
 
+/* Une page simple : les blocs empilés avec un espace entre eux. */
 .page {
     display: flex;
     flex-direction: column;
     gap: 30px;
-    padding: 50px 0 80px;
-}
-
-.card {
-    padding: 40px;
-    border-radius: 20px;
-    background: var(--color-white);
-}
-
-.card-title {
-    font: 400 16px var(--font-text);
-}
-
-.form-soft .form-field input,
-.form-soft .form-field textarea,
-.form-soft .form-field select {
-    border-color: transparent;
-    background: #f0f3f6;
-}
-
-.form-label {
-    color: var(--color-muted);
-    font-size: 12px;
-}
-
-.button-small {
-    padding: 14px 30px;
-}
-
-.form .button-small {
-    align-self: flex-start;
-}
-
-.link-danger {
-    color: var(--color-error);
-}
-
-.link-danger:hover {
-    text-decoration: underline;
+    padding-top: 50px;
+    padding-bottom: 80px;
 }
 
 .back-link {
@@ -821,9 +906,11 @@ img {
     color: var(--color-green);
 }
 
+/* --- Mon compte : deux cartes côte à côte --- */
+
 .account-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr;
     gap: 24px;
 }
 
@@ -832,6 +919,8 @@ img {
     flex-direction: column;
     gap: 24px;
 }
+
+/* --- Carte du membre --- */
 
 .member-card {
     display: flex;
@@ -858,16 +947,35 @@ img {
 }
 
 .member-card-count {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 6px;
     font-weight: 400;
 }
 
+/* --- Profil public : la carte à gauche, la bibliothèque à droite --- */
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 2.4fr;
+    align-items: start;
+    gap: 30px;
+}
+
+.profile-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* --- Tableau des livres --- */
+
+/* min-width: 0 autorise ce bloc à être plus étroit que son tableau (qui défile alors). */
 .library {
     display: flex;
     flex-direction: column;
     gap: 20px;
+    min-width: 0;
 }
 
 .library-head {
@@ -878,12 +986,16 @@ img {
     gap: 12px;
 }
 
+/* Le cadre arrondi du tableau. Sur un petit écran, on peut le faire défiler à l'horizontale. */
+.table-scroll {
+    overflow-x: auto;
+    border-radius: 20px;
+    background-color: var(--color-white);
+}
+
 .book-table {
     width: 100%;
     border-collapse: collapse;
-    overflow: hidden;
-    border-radius: 20px;
-    background: var(--color-white);
     font-size: 12px;
 }
 
@@ -901,8 +1013,13 @@ img {
     vertical-align: middle;
 }
 
+/* Une ligne sur deux en gris. */
 .book-table tbody tr:nth-child(odd) {
-    background: #f0f3f6;
+    background-color: var(--color-grey);
+}
+
+.book-table a:hover {
+    color: var(--color-green);
 }
 
 .book-table-photo {
@@ -929,34 +1046,19 @@ img {
     margin-left: 16px;
 }
 
-.book-table a:hover {
-    color: var(--color-green);
-}
-
-.profile-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
-    align-items: start;
-    gap: 30px;
-}
-
-.profile-aside {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
+/* --- Formulaire d'ajout et de modification d'un livre : photo à gauche, champs à droite --- */
 
 .book-form {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: 1fr 1fr;
     gap: 40px;
 }
 
 .book-form-preview {
-    aspect-ratio: 1;
+    aspect-ratio: 1 / 1;
     margin: 6px 0;
     overflow: hidden;
-    background: #f0f3f6;
+    background-color: var(--color-grey);
 }
 
 .book-form-preview img {
@@ -965,9 +1067,10 @@ img {
     object-fit: cover;
 }
 
-.book-form-photo-label {
+/* Deux classes : cette règle est plus précise que « .form-field label » et passe devant. */
+.form-field .book-form-photo-label {
     align-self: flex-end;
-    color: var(--color-text) !important;
+    color: var(--color-text);
     text-decoration: underline;
     cursor: pointer;
 }
@@ -981,20 +1084,24 @@ img {
     margin-top: 10px;
 }
 
+
 /* ==========================================================================
-   13. Messagerie
+   13. MESSAGERIE
    ========================================================================== */
 
+/* Deux colonnes : la liste des conversations (310 px), puis la discussion. */
 .messaging {
     flex: 1;
     display: grid;
-    grid-template-columns: 310px minmax(0, 1fr);
+    grid-template-columns: 310px 1fr;
     min-height: 680px;
 }
 
+/* --- Liste des conversations --- */
+
 .conversations {
     padding-top: 40px;
-    background: var(--color-bg-light);
+    background-color: var(--color-bg-light);
 }
 
 .conversations h1 {
@@ -1022,7 +1129,7 @@ img {
 
 .conversation:hover,
 .conversation[aria-current="page"] {
-    background: var(--color-white);
+    background-color: var(--color-white);
 }
 
 .conversation-text {
@@ -1048,38 +1155,39 @@ img {
     font-size: 10px;
 }
 
+/* Un texte trop long est coupé avec « … ». */
 .conversation-preview {
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
 }
 
-.avatar-medium {
-    width: 48px;
-    height: 48px;
-    font-size: 18px;
-}
+/* --- La discussion --- */
 
 .thread {
     display: flex;
     flex-direction: column;
     gap: 24px;
-    padding: 36px 44px 44px;
-    background: var(--color-bg);
+    padding: 36px 44px 44px 44px;
+    background-color: var(--color-bg);
 }
 
 .thread .avatar {
-    background: var(--color-white);
+    background-color: var(--color-white);
 }
 
 .thread-head a {
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    font: 600 14px var(--font-text);
+    font-family: var(--font-text);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: normal;
     text-decoration: none;
 }
 
+/* Les messages sont poussés vers le bas, près du champ de saisie. */
 .thread-messages {
     flex: 1;
     display: flex;
@@ -1103,20 +1211,23 @@ img {
 .message p {
     padding: 12px 16px;
     border-radius: 6px;
-    background: var(--color-white);
+    background-color: var(--color-white);
     font-size: 12px;
     font-weight: 400;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
 }
 
+/* Mes messages : à droite, sur fond bleu. */
 .message.is-mine {
     align-self: flex-end;
     align-items: flex-end;
 }
 
 .message.is-mine p {
-    background: #dfeaf3;
+    background-color: var(--color-blue);
 }
+
+/* --- Le champ d'envoi --- */
 
 .message-form {
     display: flex;
@@ -1130,9 +1241,12 @@ img {
     padding: 14px 20px;
     border: 1px solid transparent;
     border-radius: 6px;
-    background: var(--color-white);
+    background-color: var(--color-white);
     color: var(--color-text);
-    font: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
     resize: vertical;
 }
 
@@ -1142,27 +1256,54 @@ img {
 }
 
 .message-form .button {
-    padding-block: 14px;
+    padding-top: 14px;
+    padding-bottom: 14px;
 }
 
 .message-form .form-error {
-    flex-basis: 100%;
+    width: 100%;
 }
+
 
 /* ==========================================================================
-   14. Responsive
+   14. PAGES LÉGALES ET PAGE D'ERREUR
    ========================================================================== */
 
-:focus-visible {
-    outline: 2px solid var(--color-green);
-    outline-offset: 2px;
+.legal-page {
+    max-width: 732px;
 }
 
+.legal-page section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.legal-page .card-title {
+    font-weight: 600;
+}
+
+.error-page {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+
+
+/* ==========================================================================
+   15. RESPONSIVE : tablette (moins de 1000 px de large)
+   ========================================================================== */
+
 @media (max-width: 1000px) {
+    /* Le menu passe sur plusieurs lignes, sans trait vertical. */
     .site-nav {
         flex-wrap: wrap;
         gap: 12px 24px;
-        padding-block: 14px;
+        padding-top: 14px;
+        padding-bottom: 14px;
     }
 
     .nav-main,
@@ -1172,20 +1313,19 @@ img {
 
     .nav-user {
         padding-left: 0;
-        border-left: 0;
+        border-left: none;
     }
 
+    /* 2 colonnes au lieu de 4. */
     .book-grid,
     .steps {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: 1fr 1fr;
     }
 
-    .profile-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
+    /* Une seule colonne : les blocs s'empilent. */
+    .profile-grid,
     .messaging {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: 1fr;
     }
 
     .conversations {
@@ -1193,67 +1333,19 @@ img {
     }
 
     .thread {
-        padding: 24px var(--gutter);
+        padding: 24px 16px;
     }
 
-    /* Le tableau devient une liste de cartes : chaque ligne est un bloc. */
-    .book-table,
-    .book-table tbody,
-    .book-table tr,
-    .book-table td {
-        display: block;
-    }
-
+    /* Le tableau garde une largeur lisible : on le fait défiler. */
     .book-table {
-        background: none;
-    }
-
-    .book-table thead {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-    }
-
-    .book-table tr {
-        display: grid;
-        grid-template-columns: 90px minmax(0, 1fr);
-        gap: 4px 16px;
-        margin-bottom: 16px;
-        padding: 20px;
-        border-radius: 20px;
-        background: var(--color-white);
-    }
-
-    .book-table tbody tr:nth-child(odd) {
-        background: var(--color-white);
-    }
-
-    .book-table td {
-        grid-column: 2;
-        padding: 0;
-    }
-
-    .book-table-photo {
-        grid-row: span 3;
-        grid-column: 1 !important;
-        width: auto;
-    }
-
-    .book-table-description {
-        order: 1;
-        grid-column: 1 / -1 !important;
-        max-width: none;
-        margin-top: 12px;
-    }
-
-    .book-table-actions {
-        order: 2;
-        grid-column: 1 / -1 !important;
-        margin-top: 12px;
+        min-width: 760px;
     }
 }
+
+
+/* ==========================================================================
+   16. RESPONSIVE : téléphone (moins de 640 px de large)
+   ========================================================================== */
 
 @media (max-width: 640px) {
     h1 {
@@ -1264,18 +1356,26 @@ img {
         font-size: 26px;
     }
 
+    /* Le menu est centré, chaque groupe de liens sur sa ligne. */
     .site-nav {
         justify-content: center;
     }
 
     .nav-main,
     .nav-user {
-        flex: 0 1 100%;
+        flex: none;
         flex-wrap: wrap;
         justify-content: center;
         gap: 10px 20px;
+        width: 100%;
     }
 
+    .flash-success {
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+
+    /* La photo de l'accueil passe sous le texte. */
     .hero-inner {
         flex-direction: column;
     }
@@ -1285,20 +1385,21 @@ img {
     }
 
     .book-grid {
-        gap: 20px 14px;
+        row-gap: 20px;
+        column-gap: 14px;
     }
 
-    .steps {
-        grid-template-columns: minmax(0, 1fr);
+    /* Une seule colonne. */
+    .steps,
+    .account-grid,
+    .book-form,
+    .auth,
+    .book-detail {
+        grid-template-columns: 1fr;
     }
 
     .steps li {
         min-height: 0;
-    }
-
-    .account-grid,
-    .book-form {
-        grid-template-columns: minmax(0, 1fr);
     }
 
     .card {
@@ -1307,7 +1408,6 @@ img {
 
     .auth,
     .book-detail {
-        grid-template-columns: minmax(0, 1fr);
         min-height: 0;
     }
 
@@ -1316,7 +1416,7 @@ img {
     }
 
     .book-detail-cover {
-        aspect-ratio: 1;
+        aspect-ratio: 1 / 1;
     }
 
     .heart {
@@ -1324,17 +1424,17 @@ img {
         margin-right: 0;
     }
 
-    .message-form textarea {
-        flex-basis: 100%;
-    }
-
+    .message-form textarea,
     .message-form .button {
         width: 100%;
+        flex: none;
     }
 
+    /* Les liens du pied de page s'empilent. */
     .footer-nav {
         flex-direction: column;
         gap: 10px;
-        padding-block: 20px;
+        padding-top: 20px;
+        padding-bottom: 20px;
     }
 }

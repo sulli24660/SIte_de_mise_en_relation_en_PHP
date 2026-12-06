@@ -15,6 +15,7 @@
         <?php if ($books === []): ?>
             <p class="empty-state">Ce membre n'a pas encore ajouté de livre.</p>
         <?php else: ?>
+            <div class="table-scroll">
             <table class="book-table">
                 <thead>
                     <tr>
@@ -39,6 +40,7 @@
                     <?php endforeach; ?>
                 </tbody>
             </table>
+            </div>
         <?php endif; ?>
     </section>
 </div>
